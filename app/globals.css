@@ -1,26 +1,75 @@
 @import "tailwindcss";
 
+html {
+  scroll-behavior: smooth;
+}
+
+/* layout / container adjustments (migrated from App.css) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --container-max: 1280px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.scroll-section {
+  scroll-margin-top: 80px;
+  transition: background 0.6s ease, backdrop-filter 0.6s ease;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.fade-in {
+  animation: fadeIn 1s ease-in;
+}
+
+/* Widget animation */
+#exchange-widget {
+  transition: transform 0.25s ease-in-out;
+}
+
+.hover\:scale-103:hover {
+  transform: scale(1.03);
+}
+
+/* Bounce & Fade animations */
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 3s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fadeIn 1s ease-out forwards; }
+
+.scroll-section.active {
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.group-hover\:scale-115 { transform: scale(1.15); }
+
+/* Header / logo styles from App.css */
+.logo { height: 6em; padding: 1.5em; will-change: filter; transition: filter 300ms; }
+.logo:hover { filter: drop-shadow(0 0 2em #646cffaa); }
+.logo.react:hover { filter: drop-shadow(0 0 2em #61dafbaa); }
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo { animation: logo-spin infinite 20s linear; }
+}
+
+@keyframes logo-spin { from { transform: rotate(0deg);} to { transform: rotate(360deg);} }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  header .toggle-container { z-index: 0; }
 }
